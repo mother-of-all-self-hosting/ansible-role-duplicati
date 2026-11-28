@@ -76,6 +76,7 @@
               {{ duplicati_container_network }}
           register: duplicati_network_deletion_result
           changed_when: duplicati_container_network in duplicati_network_deletion_result.stdout
+          failed_when: duplicati_network_deletion_result.rc != 0 and 'not found' not in duplicati_network_deletion_result.stderr
 
 - name: Check existence of Duplicati local backup path
   ansible.builtin.stat:
