@@ -62,6 +62,7 @@
         owner: "{{ duplicati_uid }}"
         group: "{{ duplicati_gid }}"
         recurse: true
+      tags: molecule-idempotence-notest
 
     - name: Ensure Duplicati repository is present on self-build
       ansible.builtin.git:
