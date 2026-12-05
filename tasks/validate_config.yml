@@ -26,6 +26,12 @@
     - duplicati_environment_variable_settings_encryption_key
     - duplicati_environment_variable_duplicati__webservice_password
 
+- name: Fail if Duplicati architecture is not supported
+  ansible.builtin.fail:
+    msg: >-
+      Your configuration specifies a CPU architecture (`{{ duplicati_architecture }}`) which is not currently supported.
+  when: "duplicati_architecture not in ['amd64', 'arm64']"
+
 - name: Run if Traefik is enabled
   when: duplicati_container_labels_traefik_enabled | bool
   block:

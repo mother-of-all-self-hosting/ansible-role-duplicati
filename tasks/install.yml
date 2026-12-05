@@ -80,7 +80,7 @@
     - name: Ensure Duplicati container image is built
       community.docker.docker_image_build:
         name: "{{ duplicati_container_image_self_build_name }}"
-        dockerfile: Dockerfile
+        dockerfile: "{{ duplicati_container_image_self_build_dockerfile }}"
         path: "{{ duplicati_container_image_self_build_src_files_path }}"
         pull: true
         rebuild: "{{ 'always' if duplicati_git_pull_results.changed | bool else 'never' }}"
