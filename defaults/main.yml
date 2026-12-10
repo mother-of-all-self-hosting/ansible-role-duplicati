@@ -237,7 +237,7 @@ duplicati_container_cleanup_command: |
   exit 1
 
 # Specify the timezone
-duplicati_environment_variables_tz: Etc/UTC
+duplicati_environment_variables_tz: UTC
 
 # Specify an encryption key for the settings database.
 # Valid value: minimum 8 characters, alphanumeric
