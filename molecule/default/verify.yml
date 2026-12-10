@@ -19,11 +19,11 @@
     # here rather than read back out of the inventory, so that a verify run
     # compares the running container against something stated, not against
     # whatever the scenario happens to say at the time.
-    duplicati_expected_uid: 1717
-    duplicati_expected_gid: 1717
-    duplicati_expected_hostname: duplicati.molecule.local
-    duplicati_expected_timezone: Asia/Tokyo
-    duplicati_expected_timezone_abbreviation: JST
+    duplicati_verify_uid: 1717
+    duplicati_verify_gid: 1717
+    duplicati_verify_hostname: duplicati.molecule.local
+    duplicati_verify_timezone: Asia/Tokyo
+    duplicati_verify_timezone_abbreviation: JST
 
     duplicati_verify_units:
       - duplicati.service
@@ -147,8 +147,8 @@
         - name: Assert that the role's uid and gid reached the container
           ansible.builtin.assert:
             that:
-              - ('PUID=' ~ duplicati_expected_uid) in duplicati_container.Config.Env
-              - ('PGID=' ~ duplicati_expected_gid) in duplicati_container.Config.Env
+              - ('PUID=' ~ duplicati_verify_uid) in duplicati_container.Config.Env
+              - ('PGID=' ~ duplicati_verify_gid) in duplicati_container.Config.Env
             fail_msg: >-
               The container runs
               with {{ duplicati_container.Config.Env | select('match', 'P[UG]ID=') | list }}
@@ -157,9 +157,9 @@
         - name: Assert that the role's timezone reached the container environment
           ansible.builtin.assert:
             that:
-              - ('TZ=' ~ duplicati_expected_timezone) in duplicati_container.Config.Env
-            fail_msg: "templates/env.j2 did not put TZ={{ duplicati_expected_timezone }} on the container"
-            success_msg: "The container environment carries TZ={{ duplicati_expected_timezone }}"
+              - ('TZ=' ~ duplicati_verify_timezone) in duplicati_container.Config.Env
+            fail_msg: "templates/env.j2 did not put TZ={{ duplicati_verify_timezone }} on the container"
+            success_msg: "The container environment carries TZ={{ duplicati_verify_timezone }}"
 
         - name: Assert that the container image is the pinned version
           ansible.builtin.assert:
@@ -180,7 +180,7 @@
               - duplicati_container.Config.Labels['traefik.enable'] == 'true'
               - duplicati_container.Config.Labels['traefik.http.services.duplicati.loadbalancer.server.port'] == '8200'
             fail_msg: "The Traefik labels are not what templates/labels.j2 should have produced: {{ duplicati_container.Config.Labels }}"
-            success_msg: "The Traefik labels route {{ duplicati_expected_hostname }} to port 8200"
+            success_msg: "The Traefik labels route {{ duplicati_verify_hostname }} to port 8200"
 
         - name: Assert that the additional labels and extra arguments reached the container
           ansible.builtin.assert:
@@ -208,12 +208,12 @@
         - name: Assert that the Duplicati process runs in the role's timezone, as the root user
           ansible.builtin.assert:
             that:
-              - duplicati_process_identity.stdout_lines[0] == duplicati_expected_timezone_abbreviation
+              - duplicati_process_identity.stdout_lines[0] == duplicati_verify_timezone_abbreviation
               - duplicati_process_identity.stdout_lines[1] == "0"
               - duplicati_process_identity.stdout_lines[2] == "0"
             fail_msg: >-
               The container reports zone/uid/gid {{ duplicati_process_identity.stdout_lines }},
-              expected [{{ duplicati_expected_timezone_abbreviation }},
+              expected [{{ duplicati_verify_timezone_abbreviation }},
               0, 0]
             success_msg: >-
               The Duplicati process runs in {{ duplicati_process_identity.stdout_lines[0] }}
