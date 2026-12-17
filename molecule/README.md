@@ -43,7 +43,7 @@ pip3 install -r ./molecule/requirements.txt
 
 ## Scenarios
 
-Currently there is one testing scenario available.
+Currently these testing scenarios are available:
 
 ### `default`
 
@@ -56,6 +56,10 @@ Tests a standard Duplicati installation, and in particular that the installation
 - a backup job created over the API archives a canary file from `duplicati_source_path` into `duplicati_backup_path`; the canary is then deliberately clobbered and a restore brings it back byte for byte
 
 The service is deliberately not judged by `systemctl is-active` alone: the systemd unit sets `Restart=always`, so a crash-looping container still reports itself as active. Without `SETTINGS_ENCRYPTION_KEY` the container likewise stays up while Duplicati never starts and nothing ever listens on the port, which is why the HTTP and API assertions are the ones that carry weight.
+
+### `default-stale-container`
+
+Tests that Duplicati is still considered to need a restart when its configuration changed, but the service was not restarted afterwards (e.g. because a previous run failed midway).
 
 ## Running
 
