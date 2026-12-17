@@ -14,6 +14,15 @@
   with_items:
     - "{{ duplicati_base_path }}"
     - "{{ duplicati_backup_path }}"
+
+- name: Ensure Duplicati config path exists
+  ansible.builtin.file:
+    path: "{{ item }}"
+    state: directory
+    mode: "0700"
+    owner: "{{ duplicati_uid }}"
+    group: "{{ duplicati_gid }}"
+  with_items:
     - "{{ duplicati_config_path }}"
 
 - name: Ensure Duplicati support files installed

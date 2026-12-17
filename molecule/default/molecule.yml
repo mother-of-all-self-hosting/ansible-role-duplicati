@@ -114,27 +114,5 @@ provisioner:
   env:
     # Workaround for https://github.com/ansible/molecule/issues/4391
     ANSIBLE_ROLES_PATH: ${MOLECULE_PROJECT_DIRECTORY}/..:/.ansible/roles:/usr/share/ansible/roles:/etc/ansible/roles:~/.ansible/roles
-scenario:
-  # See: https://docs.ansible.com/projects/molecule/configuration/?h=test_sequence#scenario
-  test_sequence:
-    - dependency
-    - cleanup
-    - destroy
-    - syntax
-    - create
-    - prepare
-    - converge
-    # Idempotence is disabled because the role and the container disagree about
-    # the permissions of `duplicati_config_path`. Duplicati chmods /config to
-    # 0700 while it sets up its settings database, and the role's `file` task
-    # sets it back to 0750 on the next run - `--diff` on that task shows exactly
-    # `-mode: '0700'` / `+mode: '0750'` on /duplicati/config, and nothing else.
-    # It settles after one run, but a Molecule idempotence check converges again
-    # immediately, which is precisely when the drift is there.
-    # - idempotence
-    - side_effect
-    - verify
-    - cleanup
-    - destroy
 verifier:
   name: ansible
